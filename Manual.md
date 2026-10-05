@@ -4,6 +4,8 @@ A tabbed terminal for macOS built for Claude Code sessions.
 
 [Home](https://github.com/dongritengfei/clitab/wiki) · [中文手册](https://github.com/dongritengfei/clitab/wiki/%E6%89%8B%E5%86%8C) · [Repository](https://github.com/dongritengfei/clitab)
 
+![clitab overview: the tab list, a live Claude Code session with its dashboard, and the session timeline panel](https://raw.githubusercontent.com/wiki/dongritengfei/clitab/images/overview.jpg)
+
 ## Contents
 
 1. [Introduction](#1-introduction)
@@ -42,8 +44,6 @@ What makes it different from a generic terminal:
 
 **System requirements:** macOS on Apple Silicon (M1–M4) or Intel. Both builds
 are native; nothing needs Rosetta.
-
-![A Claude Code session running in a tab](https://raw.githubusercontent.com/dongritengfei/clitab/main/docs/screenshots/session.png)
 
 ## 2. Installation and First Launch
 
@@ -102,8 +102,6 @@ development workflow.
    timeline, notifications and the waiting queue.
 5. Learn `⌘J` early — it jumps straight to the next tab waiting for your
    input.
-
-![A background tab lit up because its session needs attention](https://raw.githubusercontent.com/dongritengfei/clitab/main/docs/screenshots/attention.png)
 
 ## 4. Managing Tabs
 
