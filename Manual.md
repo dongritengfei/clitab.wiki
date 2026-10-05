@@ -83,13 +83,6 @@ xattr -d com.apple.quarantine ~/Downloads/clitab_*.dmg
 > On macOS 15 Sequoia and later, right-click → Open no longer bypasses
 > Gatekeeper for a signature like this one — use **Open Anyway** above.
 
-### Building from source
-
-`npm run package:macos` needs no Gatekeeper steps: the bundle is ad-hoc
-signed and never quarantined, so it opens directly. See the
-[README](https://github.com/dongritengfei/clitab#development) for the full
-development workflow.
-
 ## 3. Quick Start
 
 1. Launch clitab — you get one tab running your shell.
@@ -126,30 +119,13 @@ every shell prompt. When Claude Code sets a terminal title for its session,
 the tab shows the **session title** instead, and reverts to the directory
 when the assistant's turn ends.
 
-This works through a lightweight shell-integration wrapper: bash gets a
-`--rcfile`, zsh a `ZDOTDIR` that links your own startup files — your config
-loads untouched and nothing is typed into your terminal. Other shells are
-left alone (they still work as normal terminals, but their titles won't
-follow the directory automatically).
+This works out of the box on bash and zsh — a lightweight shell-integration
+wrapper reports the directory without typing anything into your terminal and
+without touching your config. Other shells work fine but keep whatever title
+they set themselves.
 
-### Surviving window reloads
-
-The most recent 256 KB of each tab's output is kept in a ring buffer and
-replayed when the window reloads, so your scrollback survives. Repaint-style
-TUI output (Claude Code, vim, …) gets a clean start instead of a ghosted
-replay — the live program repaints itself immediately.
-
-Note: the [session timeline](#9-session-timeline) is renderer state and does
-**not** survive a window reload; tabs, sessions and scrollback do.
-
-### Text handling
-
-- 5000-line scrollback per tab.
-- `⌘C` / `⌘V` / `⌘A` copy / paste / select all, acting on the current
-  selection.
-- Trackpad tap-to-drag does not accidentally select text: synthesized
-  buttonless mouse events are filtered out, so accidental brushes across the
-  trackpad leave your selection alone.
+Tabs, sessions and scrollback survive a window reload; the
+[session timeline](#9-session-timeline) does not.
 
 ## 5. Opening from Finder
 
@@ -181,16 +157,9 @@ OSC 7777 protocol. Other terminals (iTerm2, Terminal.app) silently ignore
 these sequences, so the config is safe to keep in your global settings even
 if you also use other terminals.
 
-Two ways to set it up:
-
-- **Automatic (recommended):** paste the prompt below into Claude Code
-  running in a clitab tab and press Enter. It merges the hooks into
-  `~/.claude/settings.json` for you, preserving whatever is already there,
-  and validates the result.
-- **Manual:** add the JSON from
-  [CLAUDE_HOOKS.md](https://github.com/dongritengfei/clitab/blob/main/CLAUDE_HOOKS.md)
-  to your Claude Code settings. That page also explains how the protocol
-  works and has troubleshooting steps.
+Set it up by pasting the prompt below into Claude Code running in a clitab
+tab and pressing Enter — it merges the hooks into `~/.claude/settings.json`
+for you, preserving whatever is already there, and validates the result:
 
 ````text
 Merge the clitab terminal's Claude Code hooks config into my ~/.claude/settings.json:
@@ -287,10 +256,8 @@ A tab **leaves the queue when you type in it**. Switching to it and looking
 at it is not enough — the assumption is that a session is only truly handled
 once you've responded.
 
-One deliberate exception: when Claude Code is auto-submitting a queued
-prompt, the tab does *not* flash at the end of that turn — the session isn't
-idle, it's starting the next prompt right now. It flashes when it actually
-waits for you.
+One deliberate exception: a session that is auto-submitting a queued prompt
+does not flash — it flashes when it truly waits for you.
 
 ## 8. Tab Dashboard
 
@@ -314,11 +281,6 @@ that tab's Claude Code sessions:
 
 - Every **prompt you submitted** — clamped to two lines, full text on hover.
 - Every **answer you picked** in Claude's multiple-choice questions.
-
-Notices, tool activity and turn-end transitions deliberately produce no
-rows — the [dashboard](#8-tab-dashboard) already owns that state. The
-timeline is your input history, nothing else.
-
 - **Click an entry** to scroll the terminal to that point; the target line
   gets a brief highlight.
 - Entries whose output has scrolled out of the 5000-line history are
@@ -328,8 +290,6 @@ timeline is your input history, nothing else.
   started executing.
 - The timeline **spans Claude sessions** within a tab: start a new `claude`
   in the same tab and earlier entries stay navigable via the scrollback.
-- The timeline dies with the tab or a window reload — it is renderer state
-  by design.
 
 ## 10. Terminal Search
 
@@ -357,11 +317,8 @@ the terminal does not have keyboard focus**.
 
 In the tab list, arrow keys / Home / End move between tabs.
 
-Two terminal-level behaviors worth knowing:
-
-- **Shift+Enter** inserts a newline in Claude Code's prompt instead of
-  submitting (clitab hand-encodes it so Claude Code understands it).
-- Trackpad **tap-to-drag** never selects text by accident.
+**Shift+Enter** inserts a newline in Claude Code's prompt instead of
+submitting.
 
 ## 12. Troubleshooting
 
