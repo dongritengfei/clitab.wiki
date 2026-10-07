@@ -1,6 +1,6 @@
 # clitab User Manual
 
-A tabbed terminal for macOS built for Claude Code sessions.
+A tabbed terminal for macOS built for agent CLI sessions (Claude Code, Qoder CLI).
 
 [Home](https://github.com/dongritengfei/clitab/wiki) · [中文手册](https://github.com/dongritengfei/clitab/wiki/%E6%89%8B%E5%86%8C) · [Repository](https://github.com/dongritengfei/clitab)
 
@@ -13,7 +13,7 @@ A tabbed terminal for macOS built for Claude Code sessions.
 3. [Quick Start](#3-quick-start)
 4. [Managing Tabs](#4-managing-tabs)
 5. [Opening from Finder](#5-opening-from-finder)
-6. [Claude Code Integration](#6-claude-code-integration)
+6. [Agent Integration](#6-agent-integration)
 7. [Attention System](#7-attention-system)
 8. [Tab Dashboard](#8-tab-dashboard)
 9. [Session Timeline](#9-session-timeline)
@@ -27,20 +27,21 @@ A tabbed terminal for macOS built for Claude Code sessions.
 ## 1. Introduction
 
 clitab is a tabbed terminal where every tab is a **real PTY running your own
-shell** (`$SHELL`). It is designed for people who run several
-[Claude Code](https://claude.com/claude-code) sessions in parallel and want to
-see, at a glance, which session is working, which one is waiting for input,
-and what each of them is doing.
+shell** (`$SHELL`). It is designed for people who run several agent CLI
+sessions — [Claude Code](https://claude.com/claude-code),
+[Qoder CLI](https://docs.qoder.com/cli) — in parallel and want to see, at a
+glance, which session is working, which one is waiting for input, and what
+each of them is doing.
 
 What makes it different from a generic terminal:
 
-- Tabs are **named after their working directory**, and switch to the Claude
-  Code session title while a session runs.
+- Tabs are **named after their working directory**, and switch to the agent
+  session's title while a session runs.
 - Tabs **flash** when a session needs your attention.
 - A **waiting queue** with a Dock badge, `⌘J` jump shortcut and macOS
   notifications tells you which tab to visit next.
 - Each tab can show a small **dashboard** (running tool, live timer, last
-  turn's duration) and a **timeline** of everything you sent to Claude.
+  turn's duration) and a **timeline** of everything you sent to the agent.
 
 **System requirements:** macOS on Apple Silicon (M1–M4) or Intel. Both builds
 are native; nothing needs Rosetta.
@@ -88,10 +89,11 @@ xattr -d com.apple.quarantine ~/Downloads/clitab_*.dmg
 1. Launch clitab — you get one tab running your shell.
 2. Press `⌘T` for a new tab; it opens in the current tab's working
    directory. `cd` somewhere else first if you want a different one.
-3. Run `claude` in a tab. While the session runs, the tab shows the
-   session's own title; it reverts to the directory name when the turn ends.
-4. Optional, recommended: set up the [Claude Code
-   hooks](#6-claude-code-integration) to enable the dashboard, the session
+3. Run `claude` (or `qodercli`) in a tab. While the session runs, the tab
+   shows the session's own title; it reverts to the directory name when the
+   turn ends.
+4. Optional, recommended: set up the [agent
+   hooks](#6-agent-integration) to enable the dashboard, the session
    timeline, notifications and the waiting queue.
 5. Learn `⌘J` early — it jumps straight to the next tab waiting for your
    input.
@@ -115,9 +117,9 @@ xattr -d com.apple.quarantine ~/Downloads/clitab_*.dmg
 ### Automatic tab names
 
 The title of a tab is its **working directory**, reported automatically on
-every shell prompt. When Claude Code sets a terminal title for its session,
-the tab shows the **session title** instead, and reverts to the directory
-when the assistant's turn ends.
+every shell prompt. When the agent (Claude Code, Qoder CLI) sets a terminal
+title for its session, the tab shows the **session title** instead, and
+reverts to the directory when the assistant's turn ends.
 
 This works out of the box on bash and zsh — a lightweight shell-integration
 wrapper reports the directory without typing anything into your terminal and
@@ -139,23 +141,27 @@ Here"** to open a tab in that directory. It works on:
 clitab does not need to be running: if it is not, the first launch picks up
 the path and opens it as the initial tab.
 
-## 6. Claude Code Integration
+## 6. Agent Integration
 
 ### Zero-config parts
 
-Run `claude` in any tab like you would in a normal terminal. Without any
-setup, clitab already:
+Run `claude` or `qodercli` in any tab like you would in a normal terminal.
+Without any setup, clitab already:
 
-- picks up the session title from the escape sequences Claude Code emits;
+- picks up the session title from the escape sequences the agent emits;
 - flashes the tab on BEL / OSC 9 attention signals.
 
 ### What the hooks add
 
 The **tab dashboard**, **session timeline**, **attention triage queue** and
-**macOS notifications** are powered by Claude Code hooks speaking a private
+**macOS notifications** are powered by the agent's hooks speaking a private
 OSC 7777 protocol. Other terminals (iTerm2, Terminal.app) silently ignore
 these sequences, so the config is safe to keep in your global settings even
-if you also use other terminals.
+if you also use other terminals. Qoder CLI's hook system mirrors Claude
+Code's, so both setups below are the same five hooks; the configs differ in
+one detail, noted under Qoder CLI.
+
+#### Claude Code
 
 Set it up by pasting the prompt below into Claude Code running in a clitab
 tab and pressing Enter — it merges the hooks into `~/.claude/settings.json`
@@ -230,10 +236,98 @@ Merge the clitab terminal's Claude Code hooks config into my ~/.claude/settings.
 ```
 ````
 
+#### Qoder CLI
+
+Paste the prompt below into Qoder CLI running in a clitab tab and press
+Enter — it merges the hooks into `~/.qoder/settings.json` for you,
+preserving whatever is already there, and validates the result:
+
+````text
+Merge the clitab terminal's Qoder CLI hooks config into my ~/.qoder/settings.json:
+- Read the existing file first (create it if missing) and preserve everything already in it; for the five hook events (UserPromptSubmit / PreToolUse / PostToolUse / Stop / Notification) that already have entries, append the entries below to the existing arrays instead of replacing them; if one of the commands below is already present, skip it rather than adding a duplicate;
+- Merge the command strings verbatim — do not alter any escaping, quoting or whitespace;
+- When done, validate the file with `jq . ~/.qoder/settings.json` (or `python3 -m json.tool` if jq is unavailable);
+- Check for jq with `command -v jq`; if it is missing, tell me `brew install jq` is optional (without it the dashboard just omits tool names and notification text; timers and flashing still work);
+- Finally, remind me to restart Qoder CLI so the hooks take effect.
+
+```json
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "t=$(ps -o tty= -p $PPID 2>/dev/null | tr -d ' '); j=$(jq -c '{e:\"prompt\",msg:.prompt}' 2>/dev/null || printf '{\"e\":\"prompt\"}'); [ -n \"$t\" ] && [ \"$t\" != '??' ] && printf '\\033]7777;%s\\033\\\\' \"$j\" > /dev/$t 2>/dev/null; true"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "t=$(ps -o tty= -p $PPID 2>/dev/null | tr -d ' '); j=$(jq -c '{e:\"tool\",tool:.tool_name}' 2>/dev/null); [ -n \"$t\" ] && [ \"$t\" != '??' ] && [ -n \"$j\" ] && printf '\\033]7777;%s\\033\\\\' \"$j\" > /dev/$t 2>/dev/null; true"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "t=$(ps -o tty= -p $PPID 2>/dev/null | tr -d ' '); j=$(jq -c 'select(.tool_name==\"AskUserQuestion\") | {e:\"answer\",msg:(.tool_response|if type==\"string\" then (sub(\"^Your questions have been answered: \"; \"\") | sub(\"[.]? You can now continue with these answers in mind[.]?$\"; \"\")) elif type==\"object\" and (.answers|type)==\"object\" then (.answers|to_entries|map((.key|@json) + \"=\" + (.value|if type==\"array\" then join(\"/\") else tostring end|@json))|join(\", \")) else tostring end)}' 2>/dev/null); [ -n \"$t\" ] && [ \"$t\" != '??' ] && [ -n \"$j\" ] && printf '\\033]7777;%s\\033\\\\' \"$j\" > /dev/$t 2>/dev/null; true"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "t=$(ps -o tty= -p $PPID 2>/dev/null | tr -d ' '); [ -n \"$t\" ] && [ \"$t\" != '??' ] && printf '\\033]7777;{\"e\":\"stop\"}\\033\\\\' > /dev/$t 2>/dev/null; true"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "permission_prompt|idle_prompt|elicitation_dialog",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "t=$(ps -o tty= -p $PPID 2>/dev/null | tr -d ' '); j=$(jq -c '{e:\"notify\",msg:.message}' 2>/dev/null || printf '{\"e\":\"notify\"}'); [ -n \"$t\" ] && [ \"$t\" != '??' ] && printf '\\033]7777;%s\\033\\\\' \"$j\" > /dev/$t 2>/dev/null; true"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+````
+
+Two Qoder-specific notes:
+
+- The `Notification` matcher admits only the types that genuinely wait on
+  you (`permission_prompt` / `idle_prompt` / `elicitation_dialog`) — Qoder
+  also emits notifications nobody needs to act on (like `auth_success`).
+- **A prompt typed mid-turn never reaches the dashboard or the timeline.**
+  Qoder shows it as `Queued (press ↑ to edit)` but fires no
+  `UserPromptSubmit` for it — the text is fed to the *running* turn instead
+  of being auto-submitted as a new one, so there is no hook event for clitab
+  to key on. (Verified on 1.1.65.)
+
 Either way:
 
-- **Restart Claude Code** after the config lands, or the hooks won't fire.
-- Hooks need Claude Code **v1.0.24+** (`claude --version`).
+- **Restart the agent** (Claude Code / Qoder CLI) after the config lands, or
+  the hooks won't fire.
+- Hooks need Claude Code **v1.0.24+** (`claude --version`); Qoder CLI is
+  verified on **1.1.65** (`qodercli --version`).
 - [jq](https://jqlang.github.io/jq/) is recommended (`brew install jq`): it
   powers tool names, notification text, submitted-prompt text and recorded
   answers. Without jq everything degrades gracefully — turn start/stop and
@@ -261,23 +355,25 @@ does not flash — it flashes when it truly waits for you.
 
 ## 8. Tab Dashboard
 
-With the [hooks](#6-claude-code-integration) installed, each tab shows a
+With the [hooks](#6-agent-integration) installed, each tab shows a
 small status area:
 
-- **The running tool with a live timer** — e.g. `⚙ Bash · 12s` while Claude
-  runs a command.
+- **The running tool with a live timer** — e.g. `⚙ Bash · 12s` while the
+  agent runs a command.
 - **The last turn's duration** — how long the assistant took between your
   prompt and its stop.
 - **Notifications waiting for you** — the message stays visible until you
   switch to that tab.
 - **Queued prompts** — if you submitted a prompt while Claude was still
   working, Claude Code queues it; the dashboard reflects that the session is
-  continuing without waiting for you.
+  continuing without waiting for you. (Claude Code only: Qoder CLI fires no
+  hook for a mid-turn prompt — it feeds the text to the running turn — so
+  there is nothing for the dashboard to show.)
 
 ## 9. Session Timeline
 
 The right-hand panel (visible for the active tab) logs **what you sent** in
-that tab's Claude Code sessions:
+that tab's agent sessions:
 
 - Every **prompt you submitted** — clamped to two lines, full text on hover.
 - Every **answer you picked** in Claude's multiple-choice questions.
@@ -287,9 +383,11 @@ that tab's Claude Code sessions:
   **grayed out** and no longer navigable.
 - A prompt submitted mid-turn is tagged **queued**; when Claude Code
   auto-submits it, the badge clears and the entry shows the exact time it
-  started executing.
-- The timeline **spans Claude sessions** within a tab: start a new `claude`
-  in the same tab and earlier entries stay navigable via the scrollback.
+  started executing. (Claude Code only — Qoder CLI fires no hook for a
+  mid-turn prompt, so such a prompt cannot appear here at all.)
+- The timeline **spans agent sessions** within a tab: start a new `claude`
+  or `qodercli` in the same tab and earlier entries stay navigable via the
+  scrollback.
 
 ## 10. Terminal Search
 
@@ -331,15 +429,16 @@ printf '\033]7777;{"e":"tool","tool":"Test"}\033\\'
 
 The tab's status line should read `⚙ Test · 0s`. If it does, the protocol
 works and the hook config is the problem — validate your settings JSON
-(`jq . ~/.claude/settings.json`).
+(`jq . ~/.claude/settings.json` or `jq . ~/.qoder/settings.json`).
 
 **Timer/duration works but no tool names or notice text.** jq is missing;
 install it (`brew install jq`) or accept the degraded display.
 
-**Manual printf works but hooks don't.** Check `claude --version` (hooks
-need v1.0.24+), make sure you restarted Claude Code after installing the
-config, and make sure Claude runs directly in the tab (not via tmux or
-another wrapper — the hooks need Claude's process to own the tab's tty).
+**Manual printf works but hooks don't.** Check the agent version
+(`claude --version` — hooks need v1.0.24+; `qodercli --version` — verified
+on 1.1.65), make sure you restarted the agent after installing the config,
+and make sure it runs directly in the tab (not via tmux or another wrapper
+— the hooks need the agent's process to own the tab's tty).
 
 **macOS notifications never show up.** Check System Settings → Notifications
 → clitab. Remember notifications appear only while clitab is in the
@@ -364,11 +463,11 @@ title they set themselves.
 **Uninstall:**
 
 1. Quit clitab and delete `/Applications/clitab.app`.
-2. If you installed the Claude Code hooks, remove the five clitab entries
-   from `~/.claude/settings.json` (they are the `printf '\033]7777;…'`
-   commands under `UserPromptSubmit` / `PreToolUse` / `PostToolUse` /
-   `Stop` / `Notification` — see
-   [CLAUDE_HOOKS.md](https://github.com/dongritengfei/clitab/blob/main/CLAUDE_HOOKS.md)).
+2. If you installed the agent hooks, remove the five clitab entries from
+   `~/.claude/settings.json` and/or `~/.qoder/settings.json` (they are the
+   `printf '\033]7777;…'` commands under `UserPromptSubmit` / `PreToolUse` /
+   `PostToolUse` / `Stop` / `Notification` — see
+   [AGENT_HOOKS.md](https://github.com/dongritengfei/clitab/blob/main/AGENT_HOOKS.md)).
 3. Nothing else persists; per-tab temp files were already removed with their
    sessions.
 
