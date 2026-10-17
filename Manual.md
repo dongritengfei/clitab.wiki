@@ -43,6 +43,10 @@ What makes it different from a generic terminal:
 - Each tab can show a small **dashboard** (running tool, live timer, last
   turn's duration) and a **timeline** of everything you sent to the agent.
 
+The three columns — tab list, terminal, timeline — are **resizable**: drag a
+divider to adjust, double-click it to reset that column. Column widths and the
+terminal font size (`⌘=` / `⌘-` / `⌘0`) are remembered between launches.
+
 **System requirements:** macOS on Apple Silicon (M1–M4) or Intel. Both builds
 are native; nothing needs Rosetta.
 
@@ -411,6 +415,8 @@ the terminal does not have keyboard focus**.
 | `⌘1` … `⌘8` | Jump to tab 1–8 |
 | `⌘9` | Jump to the last tab |
 | `⌘F` | Search the active terminal (Enter / ⇧Enter cycle matches, Esc closes) |
+| `⌘=` / `⌘-` | Zoom the terminal text in / out |
+| `⌘0` | Reset the terminal font size |
 | `⌘C` / `⌘V` / `⌘A` | Copy / paste / select all |
 
 In the tab list, arrow keys / Home / End move between tabs.
