@@ -54,3 +54,26 @@ the path and opens it as the initial tab.
 - Matches highlight **as you type**, across the screen and the scrollback.
 - `Enter` / `⇧Enter` cycle forward / backward through matches.
 - `Esc` closes the bar and returns the caret to the shell.
+
+## Pinned Input Strip
+
+Scroll up to read history — a long agent question, a diff, a log — and a
+mirror of the terminal's bottom rows appears pinned to the bottom of the
+pane. It is a live, fully interactive view of the same screen: the agent's
+input line, its Tab-completion dropdowns and your caret are all right there,
+so you can read above and type below at the same time.
+
+- **Just type** — click the strip (or press `⌘⇧B`) and type. `Enter`
+  submits, `Shift+Enter` inserts a newline; Tab completion, selection and
+  IME all work exactly as in the terminal.
+- **Your reading position is safe** — while the strip is on, typing never
+  snaps the main view back to the bottom.
+- **Scrolling continues** — the wheel over the strip scrolls the history
+  underneath it.
+- **Auto-sizing** — the strip fits whatever is live at the bottom: just the
+  input line at rest, one row taller per `Shift+Enter` newline, and the full
+  height of a `/` completion menu while one is open.
+- The strip disappears when you scroll back to the bottom, and stays out of
+  the way in full-screen apps like vim or less.
+- Turn it off completely with View ▸ **Pinned Input Strip**; `⌘⇧B` moves the
+  caret between the terminal and the strip.

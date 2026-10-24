@@ -14,6 +14,7 @@ the terminal does not have keyboard focus**.
 | `⌘1` … `⌘8` | Jump to tab 1–8 |
 | `⌘9` | Jump to the last tab |
 | `⌘F` | Search the active terminal (`Enter` / `⇧Enter` cycle matches, `Esc` closes) |
+| `⌘⇧B` | Focus the pinned input strip (press again to return to the terminal) |
 | `⌘=` / `⌘-` | Zoom the terminal text in / out |
 | `⌘0` | Reset the terminal font size |
 | `⌘C` / `⌘V` / `⌘A` | Copy / paste / select all |
@@ -21,4 +22,4 @@ the terminal does not have keyboard focus**.
 In the tab list, arrow keys / Home / End move between tabs.
 
 **Shift+Enter** inserts a newline in Claude Code's prompt instead of
-submitting.
+submitting — in the terminal and in the pinned input strip alike.
