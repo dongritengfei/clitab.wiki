@@ -10,9 +10,8 @@
   directory.
 - **Close tab** `⌘W` — if a process is still running in the tab, clitab asks
   first.
-- **Switch** — `⌃Tab` / `⌃⇧Tab` cycle, `⌘1`…`⌘8` jump to tabs 1–8, `⌘9`
-  jumps to the last tab. With the tab list focused, arrow keys / Home / End
-  also move between tabs.
+- **Switch** — `⌘1`…`⌘8` jump to tabs 1–8, `⌘9` jumps to the last tab.
+  With the tab list focused, arrow keys / Home / End also move between tabs.
 - **Drag to reorder** — the `⌘1–9` shortcuts follow the new arrangement.
 - **Click a tab, type immediately** — activating a tab moves the caret into
   its terminal; no second click needed.

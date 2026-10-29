@@ -9,7 +9,6 @@ the terminal does not have keyboard focus**.
 | --- | --- |
 | `⌘T` | New tab |
 | `⌘W` | Close tab (asks first if a process is still running) |
-| `⌃Tab` / `⌃⇧Tab` | Next / previous tab |
 | `⌘J` | Jump to the next tab waiting for input |
 | `⌘1` … `⌘8` | Jump to tab 1–8 |
 | `⌘9` | Jump to the last tab |
