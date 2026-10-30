@@ -32,7 +32,8 @@ they set themselves.
 
 Tabs, sessions and scrollback survive a window reload; the [session
 timeline](https://github.com/dongritengfei/clitab/wiki/Agent-Features#session-timeline)
-does not.
+does not. Quit and relaunch the app and the whole tab row comes back — see
+[session restore](https://github.com/dongritengfei/clitab/wiki/Agent-Features#session-restore).
 
 ## Opening from Finder
 

@@ -2,8 +2,10 @@
 
 [Home](https://github.com/dongritengfei/clitab/wiki) · [中文](https://github.com/dongritengfei/clitab/wiki/Agent-Features.zh) · [Repository](https://github.com/dongritengfei/clitab)
 
-Everything on this page is powered by the agent hooks — set them up once via
+Everything on this page works best with the agent hooks installed — set them
+up once via
 [Agent Setup](https://github.com/dongritengfei/clitab/wiki/Agent-Setup).
+(Session restore degrades gracefully without them.)
 
 ## Attention System
 
@@ -59,3 +61,24 @@ that tab's agent sessions:
 - The timeline **spans agent sessions** within a tab: start a new `claude`
   or `qodercli` in the same tab and earlier entries stay navigable via the
   scrollback.
+
+## Session Restore
+
+Quit clitab and relaunch it, and the tabs you left behind come back: same
+tabs, same order, same names and working directories.
+
+- An agent session that was **still running** when you quit resumes where it
+  stopped — the active tab automatically at startup, the others on first
+  click. The resumed session keeps its transcript: the timeline shows its
+  earlier prompts as display-only **History** rows.
+- An agent you had **launched but never prompted** comes back as a fresh
+  launch of the same binary — a new session, the screen you left behind.
+- Degradation is silent everywhere: hooks not installed ⇒ no exact resume
+  (tabs come back as plain shells; agents recorded by the shell integration
+  still relaunch); a transcript deleted between quit and relaunch ⇒ the
+  agent relaunches fresh instead of resuming.
+
+Exact resume needs the
+[agent hooks](https://github.com/dongritengfei/clitab/wiki/Agent-Setup) —
+they carry the session id. The tab layout itself and the plain relaunch work
+without hooks.

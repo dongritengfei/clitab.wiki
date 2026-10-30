@@ -2,9 +2,9 @@
 
 [首页](https://github.com/dongritengfei/clitab/wiki) · [English](https://github.com/dongritengfei/clitab/wiki/Agent-Features) · [仓库](https://github.com/dongritengfei/clitab)
 
-本页所有功能都由 agent hooks 驱动 —— 先按
+本页功能在装好 agent hooks 后效果最佳 —— 先按
 [Agent 配置](https://github.com/dongritengfei/clitab/wiki/Agent-Setup.zh)
-完成一次性安装。
+完成一次性安装。(会话恢复在未安装 hooks 时也会优雅降级。)
 
 ## 注意力系统
 
@@ -47,3 +47,20 @@
   回合中输入的 prompt 不触发 hook,它完全无法出现在时间线里。)
 - 时间线**跨 agent 会话**存续:在同一标签里启动新的 `claude` /
   `qodercli`,之前的条目仍可通过滚动历史跳转。
+
+## 会话恢复
+
+退出 clitab 再重新打开,离开时的标签会原样回来:相同的标签、顺序、名称
+与工作目录。
+
+- 退出时**仍在运行**的 agent 会话会接续到离开的位置 —— 活动标签在启动时
+  自动恢复,其余标签在首次点击时恢复。接续的会话保留其 transcript:时间线
+  会把它此前的 prompt 以只读的 **History** 行展示。
+- **已启动但从未提交 prompt** 的 agent 会重新拉起一个全新会话 —— 回到你
+  离开时的界面。
+- 各处都静默降级:未安装 hooks ⇒ 无法精确接续(标签以普通 shell 恢复;
+  shell 集成记录过的 agent 仍会重新拉起);transcript 在退出与重开之间被
+  删除 ⇒ 改为重新拉起全新会话。
+
+精确接续需要 [agent hooks](https://github.com/dongritengfei/clitab/wiki/Agent-Setup.zh)
+(它们携带会话 id);标签布局本身与重新拉起不依赖 hooks。

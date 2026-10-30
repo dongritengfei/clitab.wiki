@@ -24,7 +24,7 @@ bash 与 zsh 开箱即用:一个轻量的 shell 集成包装自动上报目录,�
 输入任何内容,也不改动你的配置。其他 shell 照常可用,只是标题保留它们
 自己设置的内容。
 
-标签、会话与滚动历史在窗口重载后保留;[会话时间线](https://github.com/dongritengfei/clitab/wiki/Agent-Features.zh#会话时间线)不保留。
+标签、会话与滚动历史在窗口重载后保留;[会话时间线](https://github.com/dongritengfei/clitab/wiki/Agent-Features.zh#会话时间线)不保留。退出应用重新打开,整排标签也会回来 —— 见[会话恢复](https://github.com/dongritengfei/clitab/wiki/Agent-Features.zh#会话恢复)。
 
 ## 从 Finder 打开
 
