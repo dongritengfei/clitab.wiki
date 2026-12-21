@@ -70,9 +70,12 @@ tabs, same order, same names and working directories.
 - An agent session that was **still running** when you quit resumes where it
   stopped — the active tab automatically at startup, the others on first
   click. The resumed session keeps its transcript: the timeline shows its
-  earlier prompts as display-only **History** rows.
+  earlier prompts as **History** rows, and clicking one jumps to that prompt
+  in the resumed terminal (no-op if the prompt is no longer in the scrollback).
 - An agent you had **launched but never prompted** comes back as a fresh
   launch of the same binary — a new session, the screen you left behind.
+- Launch flags such as `--yolo` are remembered from the shell integration's
+  launch signal and replayed on both resume and relaunch.
 - Degradation is silent everywhere: hooks not installed ⇒ no exact resume
   (tabs come back as plain shells; agents recorded by the shell integration
   still relaunch); a transcript deleted between quit and relaunch ⇒ the

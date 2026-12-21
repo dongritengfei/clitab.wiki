@@ -55,6 +55,26 @@ the path and opens it as the initial tab.
 - `Enter` / `⇧Enter` cycle forward / backward through matches.
 - `Esc` closes the bar and returns the caret to the shell.
 
+## Clickable Links
+
+Hover a link in the terminal — it underlines with a pointer cursor. Click to
+open it:
+
+- `http://` / `https://` URLs open in your default browser.
+- Absolute paths and `~/` paths (optionally with `:line` or `:line:column`,
+  and shell-escaped spaces) open in the default app — only when the path
+  actually exists.
+- Links stay clickable when the terminal soft-wraps them or an agent TUI
+  hard-wraps them across rows; OSC 8 hyperlinks work too.
+
+## TUI-Aware Copy
+
+Copying from an agent TUI (Claude Code, Qoder CLI) reflows hard-wrapped
+output: selecting across a paragraph the TUI wrapped at the column edge
+yields the logical line instead of a newline per visual row. Real line
+breaks, indentation, lists, block markers and blank lines are kept as they
+are; plain shell tabs still copy verbatim line-for-line.
+
 ## Pinned Input Strip
 
 Scroll up to read history — a long agent question, a diff, a log — and a
