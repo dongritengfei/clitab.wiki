@@ -31,6 +31,10 @@ background.
 supported shell (bash or zsh). Other shells work fine but keep whatever
 title they set themselves.
 
+**Pasted images disappear after a week.** Screenshots and copied images are
+cached under `~/Library/Caches/com.clitab.app/pasted-images/` and cleaned up
+after 7 days; pasting the same image again reuses the cached file.
+
 **App won't open after download.** See the Gatekeeper steps in [Getting
 Started](https://github.com/dongritengfei/clitab/wiki/Getting-Started#first-launch-gatekeeper).
 

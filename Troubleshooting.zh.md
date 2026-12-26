@@ -27,6 +27,10 @@ clitab 处于后台时出现。
 **标签标题不跟随目录。** 自动目录标题需要受支持的 shell(bash 或 zsh)。
 其他 shell 照常可用,只是保留它们自己设置的标题。
 
+**粘贴的图片过一周会消失。** 截图与复制的图片缓存在
+`~/Library/Caches/com.clitab.app/pasted-images/`,7 天后会自动清理;再次
+粘贴同一张图片会复用缓存文件。
+
 **下载后 app 打不开。** 见[快速上手](https://github.com/dongritengfei/clitab/wiki/Getting-Started.zh#首次启动gatekeeper)的
 Gatekeeper 步骤。
 

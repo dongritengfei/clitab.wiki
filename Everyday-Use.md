@@ -75,6 +75,36 @@ yields the logical line instead of a newline per visual row. Real line
 breaks, indentation, lists, block markers and blank lines are kept as they
 are; plain shell tabs still copy verbatim line-for-line.
 
+## Reading History While Agents Run
+
+Scroll away from the bottom and the view stays where you left it while
+output keeps streaming below. When new output arrives, a `New output ↓` pill
+appears near the bottom — click it, or scroll back to the bottom, to follow
+live output again. Submitting a prompt or interrupting returns to the tail
+automatically. The pinned input strip (below) lets you answer while you read.
+
+## Paste Files and Images
+
+Pressing `⌘V` in the terminal (or the pinned input strip) resolves the
+clipboard in this priority order:
+
+- **Files and folders copied in Finder** — pasted as shell-escaped absolute
+  paths. Multiple items become one space-separated line with a trailing
+  space; spaces and shell metacharacters are backslash-escaped, while
+  non-ASCII names stay raw.
+- **Plain text** — pasted unchanged, keeping normal multi-line and bracketed
+  paste behavior.
+- **Images without a path** — screenshots, "Copy Image" from a browser, or
+  images copied from Preview/Photos are saved as PNGs under
+  `~/Library/Caches/com.clitab.app/pasted-images/` and the file's absolute
+  path is pasted. Pasting the same image again reuses the existing file;
+  files older than 7 days are removed at launch. Other pathless content falls
+  back to normal paste behavior.
+
+Paths are sent literally, so agent prompts show the absolute path instead of
+an attachment or file mention. Paste is silent on success; if saving an image
+fails, clitab shows its top error banner and pastes nothing.
+
 ## Pinned Input Strip
 
 Scroll up to read history — a long agent question, a diff, a log — and a
